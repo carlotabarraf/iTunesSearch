@@ -1,6 +1,5 @@
 import SwiftUI
 
-// Pestaña Songs: búsqueda + los 4 estados (inicial, cargando, resultados/sin resultados, error)
 struct SongsView: View {
     
     @Environment(SongStore.self) private var songStore
@@ -16,7 +15,7 @@ struct SongsView: View {
                     LoadingStateView()
                 case .loaded(let songs):
                     List(songs) { song in
-                        NavigationLink(destination: Text(song.trackName)) {   // provisional: en la Fase 6 será SongDetailView
+                        NavigationLink(destination: Text(song.trackName)) {
                             TrackRowView(track: song, subtitle: song.albumText)
                         }
                     }
