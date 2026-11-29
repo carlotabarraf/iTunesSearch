@@ -1,24 +1,20 @@
-//
-//  ContentView.swift
-//  iTunesSearch
-//
-//  Created by user306376 on 11/29/26.
-//
-
 import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        TabView {
+            Tab("Songs", systemImage: "music.note"){
+                SongsView()
+            }
+            Tab("Music Videos", systemImage: "music.note.tv"){
+                MusicVideosView()
+            }
         }
-        .padding()
     }
 }
 
 #Preview {
     ContentView()
+        .environment(SongStore())
+        .environment(MusicVideoStore())
 }
