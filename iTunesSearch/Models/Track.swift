@@ -10,23 +10,22 @@ struct Track: Codable, Identifiable, Hashable {
     let artworkUrl100: String?
     let releaseDate: String?
     let primaryGenreName: String?
-    let tracktimeMillis: Int?
-    let trackPrice: Int?
+    let trackTimeMillis: Int?
+    let trackPrice: Double?
     let currency: String?
     let previewUrl: String?
     
     var id: Int { trackId }
-    
 }
 
 extension Track {
     
-    var artworkUrl: URL? {
+    var artworkURL: URL? {
         guard let artworkUrl100 else { return nil }
         return URL(string: artworkUrl100)
     }
     
-    var largestArtworkUrl: URL? {
+    var largeArtworkURL: URL? {
         guard let artworkUrl100 else { return nil }
         return URL(string: artworkUrl100.replacingOccurrences(of: "100x100", with: "600x600"))
     }
@@ -41,29 +40,30 @@ extension Track {
         return ISO8601DateFormatter().date(from: releaseDate)
     }
     
-    var formattedReleaseDate: String{
+    var formattedReleaseDate: String {
         guard let date = releaseDateValue else { return "Fecha no disponible" }
         return date.formatted(.iso8601.year().month().day())
     }
     
     var formattedDuration: String {
-        guard let tracktimeMillis else { return "--:--" }
-        let totalSeconds = tracktimeMillis / 1000
+        guard let trackTimeMillis else { return "--:--" }
+        let totalSeconds = trackTimeMillis / 1000
         let minutes = totalSeconds / 60
         let seconds = totalSeconds % 60
-        return String(format: "%02d:%02d", minutes, seconds)
+        return String(format: "%d:%02d", minutes, seconds)
     }
     
-    var formattedPrice: String? {
-        guard let trackPrice, let currency else {return "Precio no disponible"}
+    var formattedPrice: String {
+        guard let trackPrice, let currency else { return "Precio no disponible" }
         return trackPrice.formatted(.currency(code: currency))
     }
     
     var albumText: String {
-        collectionName ?? "Album desconocido"
+        collectionName ?? "Álbum desconocido"
     }
     
     var genreText: String {
         primaryGenreName ?? "Género desconocido"
     }
 }
+

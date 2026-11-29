@@ -8,7 +8,7 @@ struct TrackRowView: View {
     var body: some View {
         
         HStack(spacing: 12){
-            AsyncImage(url: track.artworkUrl) { image in
+            AsyncImage(url: track.artworkURL) { image in
                 image
                     .resizable()
                     .scaledToFill()
