@@ -15,7 +15,7 @@ struct SongsView: View {
                     LoadingStateView()
                 case .loaded(let songs):
                     List(songs) { song in
-                        NavigationLink(destination: Text(song.trackName)) {
+                        NavigationLink(destination: SongDetailView(song: song)) {
                             TrackRowView(track: song, subtitle: song.albumText)
                         }
                     }
