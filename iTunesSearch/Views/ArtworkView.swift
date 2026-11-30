@@ -25,7 +25,7 @@ struct ArtworkView: View {
             }
         }
         .frame(width: 250, height: 250)
-        .background(Color(.secondarySystemBackground))
+        .background(Color("PlaceholderBackground"))
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .shadow(radius: 6)
     }

@@ -13,7 +13,7 @@ struct TrackRowView: View {
                     .resizable()
                     .scaledToFill()
             }placeholder: {
-                Color.gray.opacity(0.2)
+                Color("PlaceholderBackground")
             }
             .frame(width: 60, height: 60)
             .clipShape(RoundedRectangle(cornerRadius: 8))

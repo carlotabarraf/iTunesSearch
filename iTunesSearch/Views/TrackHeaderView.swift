@@ -18,7 +18,7 @@ struct TrackHeaderView: View {
                 Label(track.formattedReleaseDate, systemImage: "calendar")
             }
             .font(.subheadline)
-            .foregroundStyle(.secondary)
+            .foregroundStyle(Color("SecondaryAccent"))
         }
     }
 }

@@ -18,7 +18,7 @@ struct SongDetailView: View {
                     LabeledContent("Precio", value: song.formattedPrice)
                 }
                 .padding()
-                .background(Color(.secondarySystemBackground))
+                .background(Color("CardBackround"))
                 .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             .padding()
