@@ -12,7 +12,7 @@ struct MusicVideosView: View {
                 lastSearch: musicVideoStore.lastSearch,
                 idleMessage: "Empieza a escribir para buscar videoclips",
                 subtitle: { video in video.formattedDuration },
-                destination: { video in Text(video.trackName) },
+                destination: { video in MusicVideoDetailView(video: video) },
                 onRetry: { musicVideoStore.intentRetry() }
             )
             .navigationTitle("Music Videos")
