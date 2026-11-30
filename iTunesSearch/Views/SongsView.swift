@@ -7,27 +7,14 @@ struct SongsView: View {
     
     var body: some View {
         NavigationStack {
-            Group {
-                switch songStore.state {
-                case .idle:
-                    IdleStateView(message: "Empieza a escribir para buscar canciones")
-                case .loading:
-                    LoadingStateView()
-                case .loaded(let songs):
-                    List(songs) { song in
-                        NavigationLink(destination: SongDetailView(song: song)) {
-                            TrackRowView(track: song, subtitle: song.albumText)
-                        }
-                    }
-                    .listStyle(.plain)
-                case .empty:
-                    EmptyStateView(searchTerm: songStore.lastSearch)
-                case .error(let message):
-                    ErrorStateView(message: message) {
-                        songStore.intentRetry()
-                    }
-                }
-            }
+            SearchResultsView(
+                state: songStore.state,
+                lastSearch: songStore.lastSearch,
+                idleMessage: "Empieza a escribir para buscar canciones",
+                subtitle: { song in song.albumText },
+                destination: { song in SongDetailView(song: song) },
+                onRetry: { songStore.intentRetry() }
+            )
             .navigationTitle("Songs")
             .searchable(
                 text: $searchText,
@@ -50,3 +37,4 @@ struct SongsView: View {
     SongsView()
         .environment(SongStore())
 }
+
