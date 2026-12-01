@@ -23,6 +23,11 @@ struct SongDetailView: View {
         }
         .navigationTitle(song.trackName)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar{
+            ToolbarItem(placement: .topBarTrailing) {
+                FavoriteButton(track: song, type: .song)
+            }
+        }
     }
     
     private var songInfo: some View {

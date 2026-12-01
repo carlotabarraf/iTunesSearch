@@ -9,6 +9,9 @@ struct ContentView: View {
             Tab("Music Videos", systemImage: "music.note.tv"){
                 MusicVideosView()
             }
+            Tab("Favorites", systemImage: "heart.fill"){
+                FavoritesView()
+            }
         }
     }
 }
@@ -17,4 +20,5 @@ struct ContentView: View {
     ContentView()
         .environment(SongStore())
         .environment(MusicVideoStore())
+        .environment(FavoritesStore())
 }
