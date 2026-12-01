@@ -4,6 +4,7 @@ struct SongsView: View {
     
     @Environment(SongStore.self) private var songStore
     @State private var searchText = ""
+    @State private var isSearchPresented = false
     
     var body: some View {
         NavigationStack {
@@ -16,13 +17,20 @@ struct SongsView: View {
                 onRetry: { songStore.intentRetry() }
             )
             .navigationTitle("Songs")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    SortMenu(store: songStore)
+                }
+            }
             .searchable(
                 text: $searchText,
+                isPresented: $isSearchPresented,
                 placement: .navigationBarDrawer(displayMode: .always),
                 prompt: "Artista o canción"
             )
             .onSubmit(of: .search) {
                 songStore.intentSearch(searchText)
+                isSearchPresented = false
             }
             .onChange(of: searchText) { _, newValue in
                 if newValue.isEmpty {
