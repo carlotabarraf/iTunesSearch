@@ -26,6 +26,11 @@ struct MusicVideoDetailView: View {
         }
         .navigationTitle(video.trackName)
         .navigationBarTitleDisplayMode(.inline)
+        .toolbar{
+            ToolbarItem(placement: .topBarTrailing) {
+                FavoriteButton(track: video, type: .musicVideo)
+            }
+        }
         .onAppear {
             if player == nil, let url = video.previewURL {
                 player = AVPlayer(url: url)
