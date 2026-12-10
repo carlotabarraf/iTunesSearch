@@ -43,7 +43,7 @@ struct MusicVideoDetailView: View {
     
     private var videoSection: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Vista previa")
+            Text("Preview")
                 .font(.headline)
             
             if let player {
@@ -52,9 +52,9 @@ struct MusicVideoDetailView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             } else {
                 ContentUnavailableView(
-                    "Vídeo no disponible",
+                    "Vídeo not available",
                     systemImage: "video.slash",
-                    description: Text("Este videoclip no tiene vista previa")
+                    description: Text("This music video has no preview")
                 )
             }
         }

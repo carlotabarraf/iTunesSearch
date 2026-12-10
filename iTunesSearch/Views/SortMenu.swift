@@ -16,7 +16,7 @@ struct SortMenu: View {
                 }
             }
         }label: {
-            Label("Ordenar", systemImage: "arrow.up.arrow.down")
+            Label("Sort", systemImage: "arrow.up.arrow.down")
         }
         .disabled(store.hasResults == false)
     }

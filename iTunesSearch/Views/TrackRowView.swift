@@ -24,7 +24,7 @@ struct TrackRowView: View {
                     .lineLimit(1)
                 Text(track.artistName)
                     .font(.subheadline)
-                    .foregroundColor(.secondary)
+                    .foregroundStyle(.secondary)
                     .lineLimit(1)
                 Text(subtitle)
                     .font(.caption)

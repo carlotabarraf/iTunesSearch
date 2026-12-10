@@ -32,11 +32,11 @@ struct SongDetailView: View {
     
     private var songInfo: some View {
         VStack(spacing: 12) {
-            LabeledContent("Álbum", value: song.albumText)
+            LabeledContent("Album", value: song.albumText)
             Divider()
-            LabeledContent("Duración", value: song.formattedDuration)
+            LabeledContent("Duration", value: song.formattedDuration)
             Divider()
-            LabeledContent("Precio", value: song.formattedPrice)
+            LabeledContent("Price", value: song.formattedPrice)
         }
         .padding()
         .background(Color("CardBackground"))

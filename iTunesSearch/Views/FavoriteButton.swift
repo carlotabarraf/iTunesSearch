@@ -12,6 +12,6 @@ struct FavoriteButton: View {
         } label: {
             Image(systemName: isFavorite ? "heart.fill" : "heart")
         }
-        .accessibilityLabel(isFavorite ? "Quitar de favoritos" : "Agregar a favoritos")
+        .accessibilityLabel(isFavorite ? "Remove from favorites" : "Add to favorites")
     }
 }

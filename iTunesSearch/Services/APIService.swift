@@ -15,7 +15,7 @@ struct APIService {
         guard let url = components?.url else {
             throw APIError.invalidURL
         }
-        print("Petición a:", url)
+        print("Request to:", url)
         
         do {
             let (data, response) = try await URLSession.shared.data(from: url)
@@ -31,10 +31,10 @@ struct APIService {
         } catch let error as APIError {
             throw error
         } catch let error as DecodingError {
-            print("Error de decodificación:", error)
+            print("Decoding error:", error)
             throw APIError.decoding(error)
         } catch {
-            print("Error de red:", error)
+            print("Network error:", error)
             throw APIError.networkError(error)
         }
     }

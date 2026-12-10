@@ -8,9 +8,9 @@ struct FavoritesView: View {
             Group {
                 if favoritesStore.songs.isEmpty && favoritesStore.musicVideos.isEmpty {
                     ContentUnavailableView(
-                        "Sin favoritos todavía",
+                        "Not favorites yet",
                         systemImage: "heart",
-                        description: Text("Pulsa el corazón en el detalle de una canción o un videoclip para guardarlo aquí")
+                        description: Text("Tap the heart on a song or music video detail to save it here")
                     )
                 } else {
                     List {
@@ -42,7 +42,7 @@ struct FavoritesView: View {
                     }
                 }
             }
-            .navigationTitle("Favoritos")
+            .navigationTitle("Favorites")
         }
     }
 }

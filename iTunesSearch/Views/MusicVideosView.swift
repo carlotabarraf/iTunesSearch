@@ -11,7 +11,7 @@ struct MusicVideosView: View {
             SearchResultsView(
                 state: musicVideoStore.state,
                 lastSearch: musicVideoStore.lastSearch,
-                idleMessage: "Empieza a escribir para buscar videoclips",
+                idleMessage: "Start typing to search for music videos",
                 subtitle: { video in video.formattedDuration },
                 destination: { video in MusicVideoDetailView(video: video) },
                 onRetry: { musicVideoStore.intentRetry() }
@@ -26,7 +26,7 @@ struct MusicVideosView: View {
                 text: $searchText,
                 isPresented: $isSearchPresented,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Artista o videoclip"
+                prompt: "Artist or music video"
             )
             .onSubmit(of: .search) {
                 musicVideoStore.intentSearch(searchText)

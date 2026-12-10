@@ -41,7 +41,7 @@ extension Track {
     }
     
     var formattedReleaseDate: String {
-        guard let date = releaseDateValue else { return "Fecha no disponible" }
+        guard let date = releaseDateValue else { return "Date not available" }
         return date.formatted(.iso8601.year().month().day())
     }
     
@@ -54,16 +54,16 @@ extension Track {
     }
     
     var formattedPrice: String {
-        guard let trackPrice, let currency else { return "Precio no disponible" }
+        guard let trackPrice, let currency else { return "Price not available" }
         return trackPrice.formatted(.currency(code: currency))
     }
     
     var albumText: String {
-        collectionName ?? "Álbum desconocido"
+        collectionName ?? "Unknown album"
     }
     
     var genreText: String {
-        primaryGenreName ?? "Género desconocido"
+        primaryGenreName ?? "Unknown genre"
     }
 }
 

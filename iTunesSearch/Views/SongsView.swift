@@ -11,7 +11,7 @@ struct SongsView: View {
             SearchResultsView(
                 state: songStore.state,
                 lastSearch: songStore.lastSearch,
-                idleMessage: "Empieza a escribir para buscar canciones",
+                idleMessage: "Start typing to search for songs",
                 subtitle: { song in song.albumText },
                 destination: { song in SongDetailView(song: song) },
                 onRetry: { songStore.intentRetry() }
@@ -26,7 +26,7 @@ struct SongsView: View {
                 text: $searchText,
                 isPresented: $isSearchPresented,
                 placement: .navigationBarDrawer(displayMode: .always),
-                prompt: "Artista o canción"
+                prompt: "Artist or song"
             )
             .onSubmit(of: .search) {
                 songStore.intentSearch(searchText)

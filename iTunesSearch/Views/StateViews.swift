@@ -6,7 +6,7 @@ struct IdleStateView: View {
     
     var body: some View {
         ContentUnavailableView(
-            "Busca en iTunes",
+            "Search in iTunes",
             systemImage: "magnifyingglass",
             description: Text(message)
         )
@@ -16,7 +16,7 @@ struct IdleStateView: View {
 // Cargando: la petición está en curso
 struct LoadingStateView: View {
     var body: some View {
-        ProgressView("Buscando...")
+        ProgressView("Searching...")
     }
 }
 
@@ -36,18 +36,18 @@ struct ErrorStateView: View {
     
     var body: some View {
         ContentUnavailableView {
-            Label("Algo ha fallado", systemImage: "wifi.exclamationmark")
+            Label("Something went wrong", systemImage: "wifi.exclamationmark")
         } description: {
             Text(message)
         } actions: {
-            Button("Reintentar", action: retryAction)
+            Button("Retry", action: retryAction)
                 .buttonStyle(.borderedProminent)
         }
     }
 }
 
 #Preview("Idle") {
-    IdleStateView(message: "Empieza a escribir para buscar canciones")
+    IdleStateView(message: "Start typing to search for songs")
 }
 
 #Preview("Error") {

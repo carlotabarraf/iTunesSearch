@@ -53,17 +53,25 @@ class FavoritesStore {
     }
     
     private func save(_ tracks: [Track], key: String) {
-        if let data = try? JSONEncoder().encode(tracks) {
+        do {
+            let data = try JSONEncoder().encode(tracks)
             UserDefaults.standard.set(data, forKey: key)
+        } catch {
+            print("Error saving favorites:", error.localizedDescription)
         }
     }
     
     private func load(key: String) -> [Track] {
-        guard let data = UserDefaults.standard.data(forKey: key),
-              let tracks = try? JSONDecoder().decode([Track].self, from: data) else {
+        guard let data = UserDefaults.standard.data(forKey: key) else {
             return []
         }
-        return tracks
+        do {
+            return try JSONDecoder().decode([Track].self, from: data)
+        } catch {
+            print("Error loading favorites:", error.localizedDescription)
+            return []
+        }
     }
 }
+
 
