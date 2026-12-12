@@ -6,9 +6,9 @@
 
 **Carlota Barra · Marc Lafuente**
 
-!\[La Salle](https://img.shields.io/badge/Televisores\_interactivos-La\_Salle-E8578A?style=for-the-badge)
-!\[SwiftUI](https://img.shields.io/badge/SwiftUI-iOS\_26-7B5CF0?style=for-the-badge\&logo=swift\&logoColor=white)
-!\[MVVM](https://img.shields.io/badge/Arquitectura-MVVM-231d33?style=for-the-badge)
+![La Salle](https://img.shields.io/badge/Televisores_interactivos-La_Salle-E8578A?style=for-the-badge)
+![SwiftUI](https://img.shields.io/badge/SwiftUI-iOS_26-7B5CF0?style=for-the-badge&logo=swift&logoColor=white)
+![MVVM](https://img.shields.io/badge/Arquitectura-MVVM-231d33?style=for-the-badge)
 
 🎬 [**Ver vídeo de demostración**](https://youtu.be/CoZ-zE3yxBY)
 
@@ -16,7 +16,7 @@
 
 </div>
 
-\---
+---
 
 ## ✨ Funcionalidades
 
@@ -29,9 +29,11 @@
 |🔄 **Horizontal**|El detalle pasa a dos columnas (`verticalSizeClass` + `AnyLayout`)|
 |🌙 **Modo oscuro**|Automático con Color Sets (*Any* / *Dark*)|
 
-\---
+---
 
 ## 🌟 Extras
+
+📄 **[Ficha técnica de los extras (PDF)](iTunesSearch-Extras.pdf)**
 
 <table>
 <tr>
@@ -77,15 +79,15 @@ Un **corazón** en el detalle de cada canción o videoclip la guarda en favorito
 </tr>
 </table>
 
-\---
+---
 
 ## 📱 En horizontal
 
 <div align="center">
-<img src="Screenshots/music-video-landscape.png" width="420">\&nbsp;\&nbsp;<img src="Screenshots/music-videos-landscape.png" width="420">
+<img src="Screenshots/music-video-landscape.png" width="420">&nbsp;&nbsp;<img src="Screenshots/music-videos-landscape.png" width="420">
 </div>
 
-\---
+---
 
 ## 🧱 Arquitectura MVVM
 
@@ -97,7 +99,7 @@ Un **corazón** en el detalle de cada canción o videoclip la guarda en favorito
 |🩷 **View**|`ContentView` · `SongsView` · `MusicVideosView` · `FavoritesView` · `SearchResultsView` · detalles y componentes|La interfaz|
 |🟠 **App**|`iTunesSearchApp`|Crea los Stores y los comparte con `.environment`|
 
-\---
+---
 
 ## 🚀 Cómo ejecutarla
 
