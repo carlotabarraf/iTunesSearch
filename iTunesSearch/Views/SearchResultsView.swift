@@ -15,12 +15,18 @@ struct SearchResultsView<Destination: View>: View {
         case .loading:
             LoadingStateView()
         case .loaded(let tracks):
-            List(tracks) { track in
-                NavigationLink(destination: destination(track)) {
-                    TrackRowView(track: track, subtitle: subtitle(track))
-                }
-            }
-            .listStyle(.plain)
+             List {
+                 Section {
+                     ForEach(tracks) { track in
+                         NavigationLink(destination: destination(track)) {
+                             TrackRowView(track: track, subtitle: subtitle(track))
+                         }
+                     }
+                 } header: {
+                     Text("Results for \"\(lastSearch)\"")
+                 }
+             }
+             .listStyle(.plain)
         case .empty:
             EmptyStateView(searchTerm: lastSearch)
         case .error(let message):
